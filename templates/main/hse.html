@@ -1,0 +1,223 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}НИУ ВШЭ — Шипова Ксения{% endblock %}
+{% block nav_hse %}active{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <h1>НИУ ВШЭ</h1>
+    <p>Национальный исследовательский университет «Высшая школа экономики»</p>
+</div>
+
+<div class="container main-content">
+
+    <!-- Внутренняя навигация (требование 5) -->
+    <nav class="inner-nav" aria-label="Навигация по странице">
+        <span class="inner-nav-label">Разделы:</span>
+        <a href="#section1">Раздел 1 — Об университете</a>
+        <a href="#section2">Раздел 2 — Факультеты и программы</a>
+        <a href="#section3">Раздел 3 — Жизнь в ВШЭ</a>
+        <a href="#top">↑ К началу</a>
+    </nav>
+
+    <!-- ========== Раздел 1 ========== -->
+    <section id="section1" class="section">
+        <h2 class="section-title">Раздел 1 — Об университете</h2>
+
+        <div class="grid-2">
+            <!-- Изображение с пояснением (требование 7) -->
+            <div class="img-card">
+                <img src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=600&h=300&fit=crop"
+                     alt="Современный университетский кампус — здание НИУ ВШЭ"
+                     onerror="this.src='https://placehold.co/600x300/003F87/ffffff?text=НИУ+ВШЭ'">
+                <div class="img-caption">Кампус НИУ ВШЭ в Москве</div>
+                <div class="img-comment">
+                    НИУ ВШЭ — один из ведущих исследовательских университетов России,
+                    расположенный в центре Москвы.
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+                <h3 class="card-title">Краткая справка</h3>
+                <div class="info-row">
+                    <span class="info-icon">🏛️</span>
+                    <span class="info-text"><strong>Основан:</strong> 1992 год</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">🌍</span>
+                    <span class="info-text"><strong>Расположение:</strong> Москва, Нижний Новгород, Санкт-Петербург, Пермь</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">👥</span>
+                    <span class="info-text"><strong>Студентов:</strong> более 55 000</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">👨‍🏫</span>
+                    <span class="info-text"><strong>Преподавателей:</strong> более 5 000</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">🔗</span>
+                    <span class="info-text">
+                        <a href="https://www.hse.ru" target="_blank" rel="noopener noreferrer"
+                           style="color:var(--hse-blue);font-weight:600;">
+                            www.hse.ru ↗
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">О университете</h3>
+            <p style="margin-bottom:12px;">
+                Национальный исследовательский университет «Высшая школа экономики» — один из крупнейших
+                и наиболее динамично развивающихся университетов России. Основанный в 1992 году, НИУ ВШЭ
+                сегодня является ведущим центром исследований в области экономики, социальных и
+                гуманитарных наук, права, математики и информационных технологий.
+            </p>
+            <p>
+                Университет входит в топ мировых рейтингов: QS World University Rankings, Times Higher
+                Education и другие. ВШЭ активно развивает международное сотрудничество,
+                привлекает иностранных студентов и реализует программы двойных дипломов.
+            </p>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========== Раздел 2 ========== -->
+    <section id="section2" class="section">
+        <h2 class="section-title">Раздел 2 — Факультеты и направления</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="card-title">Крупнейшие факультеты</h3>
+                <!-- Ненумерованный список (требование 6) -->
+                <ul class="styled-list">
+                    <li>Факультет экономических наук</li>
+                    <li>Факультет социальных наук</li>
+                    <li>Факультет компьютерных наук</li>
+                    <li>Факультет коммуникаций, медиа и дизайна</li>
+                    <li>Школа бизнеса и менеджмента</li>
+                    <li>Факультет права</li>
+                    <li>Факультет математики</li>
+                    <li>Институт медиа</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Уровни образования</h3>
+                <!-- Вложенный список (требование 6) -->
+                <ul class="styled-list">
+                    <li>
+                        Бакалавриат (4 года)
+                        <ul class="nested-list">
+                            <li>Очная форма обучения</li>
+                            <li>Более 60 программ на русском языке</li>
+                            <li>Более 20 программ на английском языке</li>
+                        </ul>
+                    </li>
+                    <li>
+                        Магистратура (2 года)
+                        <ul class="nested-list">
+                            <li>Более 100 программ</li>
+                            <li>Двойные дипломы с зарубежными вузами</li>
+                        </ul>
+                    </li>
+                    <li>
+                        Аспирантура (докторантура)
+                        <ul class="nested-list">
+                            <li>Научные школы мирового уровня</li>
+                            <li>Гранты и стипендии для аспирантов</li>
+                        </ul>
+                    </li>
+                    <li>Дополнительное образование (ДПО)</li>
+                    <li>Online-курсы на платформе Coursera и HSE Online</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Изображение с пояснением (требование 7) -->
+        <div class="img-card">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&h=280&fit=crop"
+                 alt="Студенты в библиотеке университета"
+                 onerror="this.src='https://placehold.co/700x280/003F87/ffffff?text=Студенческая+жизнь'">
+            <div class="img-caption">Студенты НИУ ВШЭ</div>
+            <div class="img-comment">
+                В университете созданы все условия для успешной учёбы и научной работы:
+                современные библиотеки, лаборатории, коворкинги и цифровые ресурсы.
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========== Раздел 3 ========== -->
+    <section id="section3" class="section">
+        <h2 class="section-title">Раздел 3 — Студенческая жизнь</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="card-title">Студенческие активности</h3>
+                <!-- Нумерованный список (требование 6) -->
+                <ol class="styled-list">
+                    <li>Студенческий совет и самоуправление</li>
+                    <li>Клубы по интересам (более 200 организаций)</li>
+                    <li>Хакатоны и конкурсы проектов</li>
+                    <li>Международные программы обмена</li>
+                    <li>Стажировки в ведущих компаниях</li>
+                    <li>Научные конференции и публикации</li>
+                    <li>Спортивные секции и команды</li>
+                    <li>Культурные и творческие проекты</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Преимущества ВШЭ</h3>
+                <ul class="styled-list">
+                    <li>
+                        Академические преимущества
+                        <ul class="nested-list">
+                            <li>Сильный академический состав</li>
+                            <li>Исследовательская среда мирового уровня</li>
+                            <li>Обязательная вторая специальность</li>
+                        </ul>
+                    </li>
+                    <li>
+                        Карьерные возможности
+                        <ul class="nested-list">
+                            <li>Центр развития карьеры</li>
+                            <li>Партнёрство с ведущими работодателями</li>
+                            <li>Высокий уровень трудоустройства</li>
+                        </ul>
+                    </li>
+                    <li>Современные кампусы в центре Москвы</li>
+                    <li>Цифровая инфраструктура и онлайн-ресурсы</li>
+                    <li>Международные партнёрства и связи</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Изображение с пояснением (требование 7) -->
+        <div class="img-card" style="max-width:700px;">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=700&h=280&fit=crop"
+                 alt="Студенческая группа работает над совместным проектом"
+                 onerror="this.src='https://placehold.co/700x280/C8102E/ffffff?text=Командная+работа'">
+            <div class="img-caption">Командная работа в НИУ ВШЭ</div>
+            <div class="img-comment">
+                Проектный формат обучения в ВШЭ учит работать в команде, разрабатывать
+                и реализовывать реальные проекты под руководством практикующих специалистов.
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Кнопка К началу -->
+    <div style="text-align:center;padding:16px 0 32px;">
+        <a href="#top" class="btn btn-blue">↑ К началу страницы</a>
+    </div>
+
+</div>
+{% endblock %}

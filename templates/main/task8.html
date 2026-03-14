@@ -1,0 +1,174 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Алгоритмическая задача — Шипова Ксения{% endblock %}
+{% block nav_task8 %}active{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <h1>Алгоритмическая задача</h1>
+    <p>Анализ переработок сотрудников трактира</p>
+</div>
+
+<div class="container main-content">
+
+    <!-- ========== Условие задачи ========== -->
+    <div class="card">
+        <h2 class="card-title">Условие задачи</h2>
+        <p style="margin-bottom:16px;">
+            Владелец трактира хочет проанализировать записи о переработках и рассчитать
+            <strong>количество случаев</strong> и <strong>суммарное количество часов</strong>
+            переработки сотрудников в определённый день недели.
+        </p>
+
+        <div class="grid-2">
+            <div>
+                <p style="font-weight:600;color:var(--hse-blue);margin-bottom:8px;">Формат ввода:</p>
+                <ul class="styled-list">
+                    <li>
+                        <strong>Строка 1:</strong> записи о переработках в формате:
+                        <code style="background:#f0f4f8;padding:2px 6px;border-radius:4px;font-family:monospace;">имя,день,часы|имя,день,часы|...</code>
+                    </li>
+                    <li><strong>Строка 2:</strong> название дня недели для поиска</li>
+                </ul>
+            </div>
+            <div>
+                <p style="font-weight:600;color:var(--hse-blue);margin-bottom:8px;">Формат вывода:</p>
+                <ul class="styled-list">
+                    <li>Количество записей о переработках в заданный день</li>
+                    <li>Суммарное количество часов переработки</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Примеры ========== -->
+    <div class="card">
+        <h2 class="card-title">Примеры</h2>
+        <div class="grid-2" style="gap:16px;">
+
+            <div style="background:var(--gray-light);border-radius:8px;padding:16px;">
+                <p style="font-weight:700;color:var(--hse-blue);margin-bottom:8px;">Пример 1:</p>
+                <p style="font-family:monospace;font-size:0.82rem;background:#fff;padding:8px;border-radius:4px;margin-bottom:8px;word-break:break-all;">
+                    Платон,суббота,6|Платон,суббота,8|Саша,воскресенье,7|Платон,воскресенье,6|Руслан,воскресенье,3
+                </p>
+                <p>День: <strong>вторник</strong></p>
+                <p>Результат: <strong>0 записей, 0 часов</strong></p>
+            </div>
+
+            <div style="background:var(--gray-light);border-radius:8px;padding:16px;">
+                <p style="font-weight:700;color:var(--hse-blue);margin-bottom:8px;">Пример 2:</p>
+                <p style="font-family:monospace;font-size:0.82rem;background:#fff;padding:8px;border-radius:4px;margin-bottom:8px;word-break:break-all;">
+                    Сережа,понедельник,2|Света,пятница,2|Света,суббота,4|Сережа,понедельник,6|Сережа,среда,3
+                </p>
+                <p>День: <strong>понедельник</strong></p>
+                <p>Результат: <strong>2 записи, 8 часов</strong></p>
+            </div>
+
+            <div style="background:var(--gray-light);border-radius:8px;padding:16px;">
+                <p style="font-weight:700;color:var(--hse-blue);margin-bottom:8px;">Пример 3:</p>
+                <p style="font-family:monospace;font-size:0.82rem;background:#fff;padding:8px;border-radius:4px;margin-bottom:8px;word-break:break-all;">
+                    Оксана,суббота,4|Оксана,пятница,5|Никита,суббота,4|Оксана,понедельник,3|Юля,суббота,4
+                </p>
+                <p>День: <strong>суббота</strong></p>
+                <p>Результат: <strong>3 записи, 12 часов</strong></p>
+            </div>
+
+            <div style="background:var(--accent-light);border-radius:8px;padding:16px;border-left:4px solid var(--hse-blue);">
+                <p style="font-weight:700;color:var(--hse-blue);margin-bottom:8px;">Логика решения:</p>
+                <ol class="styled-list">
+                    <li>Разбить строку по символу «|»</li>
+                    <li>Для каждой записи разбить по «,»</li>
+                    <li>Сравнить день записи с искомым</li>
+                    <li>Если совпадает — увеличить счётчик и прибавить часы</li>
+                    <li>Вывести итоговые значения</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Алгоритм (код) ========== -->
+    <div class="card">
+        <h2 class="card-title">Алгоритм решения на Python</h2>
+        <div class="algo-block">
+<pre>
+<span class="keyword">def</span> count_overtime(records_str, day):
+    <span class="comment"># Разбиваем строку с записями по разделителю |</span>
+    entries = records_str.strip().split(<span class="string">'|'</span>)
+
+    count = 0        <span class="comment"># счётчик записей</span>
+    total_hours = 0  <span class="comment"># сумма часов</span>
+
+    <span class="keyword">for</span> entry <span class="keyword">in</span> entries:
+        parts = entry.strip().split(<span class="string">','</span>)
+        <span class="keyword">if</span> len(parts) == 3:
+            name, rec_day, hours_str = parts
+            <span class="comment"># сравниваем день (без учёта регистра)</span>
+            <span class="keyword">if</span> rec_day.strip().lower() == day.strip().lower():
+                count += 1
+                total_hours += int(hours_str.strip())
+
+    <span class="keyword">return</span> count, total_hours
+
+
+<span class="comment"># Пример запуска:</span>
+records = <span class="string">"Оксана,суббота,4|Оксана,пятница,5|Никита,суббота,4|Юля,суббота,4"</span>
+day = <span class="string">"суббота"</span>
+count, hours = count_overtime(records, day)
+<span class="keyword">print</span>(<span class="string">f"Записей: {count}, Суммарно часов: {hours}"</span>)
+<span class="comment"># Вывод: Записей: 3, Суммарно часов: 12</span>
+</pre>
+        </div>
+    </div>
+
+    <!-- ========== Интерактивный решатель ========== -->
+    <div class="task-form">
+        <h2 class="card-title">Интерактивный решатель</h2>
+        <p style="margin-bottom:20px;color:var(--gray-dark);">
+            Введите данные и нажмите «Рассчитать» для получения результата.
+        </p>
+
+        <form method="post" action="{% url 'task8' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="records">Записи о переработках (разделитель — символ «|»):</label>
+                <textarea id="records" name="records" rows="3"
+                          placeholder="Пример: Платон,суббота,6|Саша,воскресенье,7|Руслан,воскресенье,3">{% if records_input %}{{ records_input }}{% endif %}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="day">День недели для поиска:</label>
+                <input type="text" id="day" name="day"
+                       placeholder="Например: суббота"
+                       value="{% if day_input %}{{ day_input }}{% endif %}">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="font-size:1rem;padding:12px 32px;">
+                Рассчитать
+            </button>
+        </form>
+
+        {% if calculated %}
+        <div class="result-box" style="margin-top:28px;">
+            <p style="opacity:0.8;margin-bottom:12px;font-size:0.95rem;">
+                Результат для дня: <strong>«{{ day_input }}»</strong>
+            </p>
+            <div class="result-row">
+                <div class="result-item">
+                    <div class="result-number">{{ result_count }}</div>
+                    <div class="result-label">записей о переработках</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-number">{{ result_hours }}</div>
+                    <div class="result-label">суммарно часов</div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

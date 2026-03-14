@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Шипова Ксения — НИУ ВШЭ{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="navbar" role="navigation" aria-label="Главная навигация">
+    <div class="navbar-inner">
+
+        <!-- Графическая + текстовая ссылка на главную (требование 1 & 4) -->
+        <a href="{% url 'index' %}" class="navbar-brand" title="Главная страница">
+            <img src="{% static 'img/logo.svg' %}" alt="Логотип НИУ ВШЭ">
+            <span>Ксения Шипова</span>
+        </a>
+
+        <div class="nav-separator"></div>
+
+        <!-- Текстовые ссылки на страницы сайта (требование 1) -->
+        <a href="{% url 'index' %}" class="nav-link {% block nav_index %}{% endblock %}">Главная</a>
+        <a href="{% url 'about' %}" class="nav-link {% block nav_about %}{% endblock %}">Обо мне</a>
+        <a href="{% url 'media_world' %}" class="nav-link {% block nav_media %}{% endblock %}">Мир медиа</a>
+        <a href="{% url 'hse' %}" class="nav-link {% block nav_hse %}{% endblock %}">НИУ ВШЭ</a>
+        <a href="{% url 'task8' %}" class="nav-link {% block nav_task8 %}{% endblock %}">Задача</a>
+        <a href="{% url 'program' %}" class="nav-link {% block nav_program %}{% endblock %}">Программа</a>
+
+        <div class="nav-separator"></div>
+
+        <!-- Ссылка на закладку внутри страницы (требование 2) -->
+        <a href="{% url 'about' %}#interests" class="nav-link" title="Перейти к интересам">Интересы ↓</a>
+
+        <div class="nav-separator"></div>
+
+        <!-- Внешние ссылки, открывающиеся в новом окне (требование 3) -->
+        <a href="https://www.hse.ru" target="_blank" rel="noopener noreferrer" class="nav-link external" title="Официальный сайт НИУ ВШЭ">hse.ru</a>
+        <a href="https://media.hse.ru" target="_blank" rel="noopener noreferrer" class="nav-link external" title="Институт медиа НИУ ВШЭ">Институт медиа</a>
+    </div>
+</nav>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <div class="container">
+        <p>
+            &copy; 2024 Шипова Ксения Анатольевна &nbsp;|&nbsp;
+            Образовательная программа <strong>«Медиакоммуникации»</strong> &nbsp;|&nbsp;
+            <a href="https://www.hse.ru" target="_blank" rel="noopener noreferrer">НИУ ВШЭ</a>
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>

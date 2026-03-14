@@ -1,0 +1,242 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Обо мне — Шипова Ксения{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <h1>Обо мне</h1>
+    <p>Личная информация, образование и увлечения</p>
+</div>
+
+<div class="container main-content">
+
+    <!-- Внутренняя навигация по странице (требование 5) -->
+    <nav class="inner-nav" aria-label="Навигация по странице">
+        <span class="inner-nav-label">Разделы:</span>
+        <a href="#section1">Раздел 1 — Личные данные</a>
+        <a href="#section2">Раздел 2 — Образование</a>
+        <a href="#interests">Раздел 3 — Интересы</a>
+        <a href="#top">↑ К началу</a>
+    </nav>
+
+    <!-- ========== Раздел 1: Личные данные ========== -->
+    <section id="section1" class="section">
+        <h2 class="section-title">Раздел 1 — Личные данные</h2>
+        <div class="grid-2">
+
+            <!-- Фото (требование 7) -->
+            <div>
+                <div class="img-card">
+                    <img src="{% static 'task9_images/Шипова Ксения Анатольевна.jpg' %}"
+                         alt="Шипова Ксения Анатольевна — студентка НИУ ВШЭ">
+                    <div class="img-caption">Шипова Ксения Анатольевна, студентка НИУ ВШЭ</div>
+                    <div class="img-comment">
+                        Студентка образовательной программы «Медиакоммуникации»
+                        Института медиа НИУ ВШЭ.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контактная информация -->
+            <div class="card" style="margin-bottom:0;">
+                <h3 class="card-title">Контактная информация</h3>
+                <div class="info-row">
+                    <span class="info-icon">👤</span>
+                    <span class="info-text"><strong>Шипова Ксения Анатольевна</strong></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">📧</span>
+                    <span class="info-text">
+                        <a href="mailto:kashipova@edu.hse.ru" style="color:var(--hse-blue);">
+                            kashipova@edu.hse.ru
+                        </a>
+                    </span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">📞</span>
+                    <span class="info-text">+7 965 123 7398</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">🏛️</span>
+                    <span class="info-text">НИУ ВШЭ, Москва</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">📚</span>
+                    <span class="info-text">Программа «Медиакоммуникации»</span>
+                </div>
+
+                <div class="highlight-box" style="margin-top:20px;">
+                    <p>Обязательная вторая специальность: <strong>Программирование</strong></p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========== Раздел 2: Образование ========== -->
+    <section id="section2" class="section">
+        <h2 class="section-title">Раздел 2 — Образование</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="card-title">Пройденные курсы</h3>
+                <p style="margin-bottom:12px;">Основные дисциплины программы (нумерованный список):</p>
+
+                <!-- Нумерованный список (требование 6) -->
+                <ol class="styled-list">
+                    <li>Медиакоммуникации и общество</li>
+                    <li>Теория журналистики и медиа</li>
+                    <li>Цифровые медиа и новые технологии</li>
+                    <li>Основы программирования на Python</li>
+                    <li>Веб-разработка (HTML, CSS, Django)</li>
+                    <li>Анализ данных в медиа</li>
+                    <li>Маркетинговые коммуникации</li>
+                    <li>Управление медиапроектами</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Навыки и компетенции</h3>
+                <p style="margin-bottom:12px;">Приобретённые умения (вложенный список, требование 6):</p>
+
+                <!-- Ненумерованный + вложенный список (требование 6) -->
+                <ul class="styled-list">
+                    <li>
+                        Технические навыки
+                        <ul class="nested-list">
+                            <li>Программирование на Python</li>
+                            <li>Веб-разработка (Django, HTML, CSS)</li>
+                            <li>Работа с базами данных</li>
+                        </ul>
+                    </li>
+                    <li>
+                        Медиакомпетенции
+                        <ul class="nested-list">
+                            <li>Создание медиаконтента</li>
+                            <li>Работа с социальными сетями</li>
+                            <li>SMM и цифровой маркетинг</li>
+                        </ul>
+                    </li>
+                    <li>
+                        Аналитические навыки
+                        <ul class="nested-list">
+                            <li>Анализ медиаданных</li>
+                            <li>Исследование аудитории</li>
+                        </ul>
+                    </li>
+                    <li>Управленческие и организационные навыки</li>
+                    <li>Командная работа и коммуникация</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Дополнительная информация об образовании -->
+        <div class="card">
+            <h3 class="card-title">Учебные достижения</h3>
+            <div class="grid-2">
+                <div>
+                    <p style="margin-bottom:12px;font-weight:600;">Участие в проектах:</p>
+                    <ul class="styled-list">
+                        <li>Создание студенческого медиапортала</li>
+                        <li>Разработка мобильного приложения</li>
+                        <li>Производство документального фильма</li>
+                        <li>Ведение корпоративного блога</li>
+                    </ul>
+                </div>
+                <div>
+                    <p style="margin-bottom:12px;font-weight:600;">Успеваемость:</p>
+                    <ol class="styled-list">
+                        <li>Отличное знание Python и Django</li>
+                        <li>Высокие оценки по медиадисциплинам</li>
+                        <li>Активное участие в научной жизни кафедры</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========== Раздел 3: Интересы ========== -->
+    <section id="interests" class="section">
+        <h2 class="section-title">Раздел 3 — Интересы и увлечения</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="card-title">Профессиональные интересы</h3>
+                <!-- Ненумерованный список (требование 6) -->
+                <ul class="styled-list">
+                    <li>Цифровая журналистика и медиаэкосистемы</li>
+                    <li>Виртуальная и дополненная реальность в медиа</li>
+                    <li>Искусственный интеллект в создании контента</li>
+                    <li>Социальные сети и их влияние на общество</li>
+                    <li>Data-driven журналистика</li>
+                    <li>Подкасты и аудиоконтент</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Хобби</h3>
+                <ul class="styled-list">
+                    <li>
+                        Фотография
+                        <ul class="nested-list">
+                            <li>Портретная съёмка</li>
+                            <li>Городская документалистика</li>
+                        </ul>
+                    </li>
+                    <li>
+                        Чтение
+                        <ul class="nested-list">
+                            <li>Деловая литература</li>
+                            <li>Современная проза</li>
+                            <li>Нон-фикшн о медиа и технологиях</li>
+                        </ul>
+                    </li>
+                    <li>Путешествия и документация мест</li>
+                    <li>Создание подкастов</li>
+                    <li>Программирование пет-проектов</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Изображение с пояснением (требование 7) -->
+        <div class="grid-2" style="margin-top:24px;">
+            <div class="img-card">
+                <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&h=300&fit=crop"
+                     alt="Медиа технологии — камеры и съёмочное оборудование"
+                     onerror="this.src='https://placehold.co/600x300/003F87/ffffff?text=Медиа+технологии'">
+                <div class="img-caption">Профессиональное медиаоборудование</div>
+                <div class="img-comment">
+                    Современная индустрия медиа требует владения передовыми технологиями съёмки,
+                    монтажа и дистрибуции контента.
+                </div>
+            </div>
+
+            <div class="img-card">
+                <img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=600&h=300&fit=crop"
+                     alt="Программирование — написание кода на ноутбуке"
+                     onerror="this.src='https://placehold.co/600x300/C8102E/ffffff?text=Программирование'">
+                <div class="img-caption">Программирование — вторая специальность</div>
+                <div class="img-comment">
+                    Навыки разработки программного обеспечения открывают новые возможности
+                    для создания интерактивного медиаконтента и автоматизации процессов.
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Кнопка К началу -->
+    <div style="text-align:center;padding:16px 0 32px;">
+        <a href="#top" class="btn btn-blue">↑ К началу страницы</a>
+    </div>
+
+</div>
+{% endblock %}

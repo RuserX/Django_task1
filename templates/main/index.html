@@ -1,0 +1,109 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Главная — Шипова Ксения{% endblock %}
+{% block nav_index %}active{% endblock %}
+
+{% block content %}
+
+<!-- Баннер главной страницы -->
+<section class="home-hero">
+    <h1>Добро пожаловать!</h1>
+    <p class="subtitle">Персональный сайт Шиповой Ксении Анатольевны,<br>студентки программы «Медиакоммуникации» НИУ ВШЭ</p>
+    <div>
+        <a href="{% url 'about' %}" class="btn btn-primary">Обо мне</a>
+        <a href="{% url 'program' %}" class="btn btn-outline">Моя программа</a>
+    </div>
+</section>
+
+<div class="container main-content">
+
+    <!-- Карточки навигации -->
+    <div class="card">
+        <h2 class="card-title">Разделы сайта</h2>
+        <div class="nav-cards">
+
+            <a href="{% url 'about' %}" class="nav-card">
+                <span class="card-icon">👤</span>
+                <h3>Обо мне</h3>
+                <p>Личная информация, образование и интересы</p>
+            </a>
+
+            <a href="{% url 'media_world' %}" class="nav-card">
+                <span class="card-icon">📡</span>
+                <h3>Мир медиа</h3>
+                <p>Медиакоммуникации в современном обществе</p>
+            </a>
+
+            <a href="{% url 'hse' %}" class="nav-card">
+                <span class="card-icon">🎓</span>
+                <h3>НИУ ВШЭ</h3>
+                <p>Национальный исследовательский университет</p>
+            </a>
+
+            <a href="{% url 'task8' %}" class="nav-card">
+                <span class="card-icon">💻</span>
+                <h3>Алгоритмическая задача</h3>
+                <p>Анализ переработок сотрудников трактира</p>
+            </a>
+
+            <a href="{% url 'program' %}" class="nav-card">
+                <span class="card-icon">📚</span>
+                <h3>Моя программа</h3>
+                <p>Медиакоммуникации — руководители и сокурсники</p>
+            </a>
+
+            <!-- Графическая ссылка на внешний сайт (требование 1, 3) -->
+            <a href="https://www.hse.ru" target="_blank" rel="noopener noreferrer" class="nav-card">
+                <span class="card-icon">
+                    <img src="{% static 'img/logo.svg' %}" alt="Логотип НИУ ВШЭ" style="width:48px;height:48px;">
+                </span>
+                <h3>Сайт НИУ ВШЭ ↗</h3>
+                <p>Официальный сайт — откроется в новом окне</p>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Краткое описание -->
+    <div class="grid-2">
+        <div class="card">
+            <h2 class="card-title">О сайте</h2>
+            <p>Этот сайт создан в рамках учебного задания по программированию. Здесь собрана информация о:<br><br></p>
+            <ul class="styled-list">
+                <li>Личных данных и интересах автора</li>
+                <li>Образовательной программе «Медиакоммуникации»</li>
+                <li>Мире медиа и современных технологиях</li>
+                <li>Национальном исследовательском университете ВШЭ</li>
+                <li>Решении алгоритмической задачи на Python</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Контакт</h2>
+            <div class="info-row">
+                <span class="info-icon">👤</span>
+                <span class="info-text"><strong>Шипова Ксения Анатольевна</strong></span>
+            </div>
+            <div class="info-row">
+                <span class="info-icon">🎓</span>
+                <span class="info-text">Программа «Медиакоммуникации», НИУ ВШЭ</span>
+            </div>
+            <div class="info-row">
+                <span class="info-icon">📧</span>
+                <span class="info-text">
+                    <a href="mailto:kashipova@edu.hse.ru" style="color:var(--hse-blue);">kashipova@edu.hse.ru</a>
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="info-icon">📞</span>
+                <span class="info-text">+7 965 123 7398</span>
+            </div>
+            <div style="margin-top:16px;">
+                <a href="{% url 'about' %}" class="btn btn-blue" style="font-size:0.88rem;padding:10px 20px;">Подробнее →</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

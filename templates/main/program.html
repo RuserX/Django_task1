@@ -1,0 +1,212 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Образовательная программа — Шипова Ксения{% endblock %}
+{% block nav_program %}active{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <h1>Я и моя образовательная программа</h1>
+    <p>«{{ programme.name }}» — Институт медиа НИУ ВШЭ</p>
+</div>
+
+<div class="container main-content">
+
+    <!-- Внутренняя навигация (требование 5) -->
+    <nav class="inner-nav" aria-label="Навигация по странице">
+        <span class="inner-nav-label">Разделы:</span>
+        <a href="#section1">Раздел 1 — Я</a>
+        <a href="#section2">Раздел 2 — Программа</a>
+        <a href="#section3">Раздел 3 — Сокурсники</a>
+        <a href="#top">↑ К началу</a>
+    </nav>
+
+    <!-- ========== Раздел 1: Студент ========== -->
+    <section id="section1" class="section">
+        <h2 class="section-title">Раздел 1 — Я</h2>
+
+        <div class="grid-2">
+            <!-- Фото студента (требование 7) -->
+            <div>
+                <div class="person-card" style="max-width:360px;">
+                    <img src="{% static student.photo %}"
+                         alt="{{ student.name }}">
+                    <div class="person-info">
+                        <div class="person-name">{{ student.name }}</div>
+                        <div class="person-role">Студентка</div>
+                        <div class="person-contact">
+                            <div>📧 <a href="mailto:{{ student.email }}">{{ student.email }}</a></div>
+                            <div>📞 {{ student.phone }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+                <h3 class="card-title">О себе</h3>
+                <p style="margin-bottom:16px;">
+                    Меня зовут <strong>{{ student.name }}</strong>. Я учусь в НИУ ВШЭ
+                    на образовательной программе <strong>«{{ programme.name }}»</strong>.
+                </p>
+
+                <div class="info-row">
+                    <span class="info-icon">📧</span>
+                    <span class="info-text">
+                        Корпоративная почта:
+                        <a href="mailto:{{ student.email }}" style="color:var(--hse-blue);">
+                            {{ student.email }}
+                        </a>
+                    </span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">📞</span>
+                    <span class="info-text">Телефон: {{ student.phone }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">🎓</span>
+                    <span class="info-text">Программа: «{{ programme.name }}»</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-icon">🏛️</span>
+                    <span class="info-text">Институт медиа, НИУ ВШЭ</span>
+                </div>
+
+                <div class="divider"></div>
+
+                <p style="margin-bottom:10px;font-weight:600;color:var(--hse-blue);">
+                    Дополнительная специальность:
+                </p>
+                <ul class="styled-list">
+                    <li>Программирование (обязательная вторая специальность)</li>
+                    <li>Веб-разработка (Python, Django, HTML, CSS)</li>
+                    <li>Алгоритмы и структуры данных</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========== Раздел 2: Программа ========== -->
+    <section id="section2" class="section">
+        <h2 class="section-title">Раздел 2 — Образовательная программа</h2>
+
+        <div class="card">
+            <h3 class="card-title">«{{ programme.name }}»</h3>
+            <p style="margin-bottom:16px;">{{ programme.description }}</p>
+            <p>{{ programme.description2 }}</p>
+        </div>
+
+        <!-- Руководитель и менеджер программы -->
+        <h3 style="font-size:1.3rem;font-weight:700;color:var(--hse-blue);margin-bottom:20px;">
+            Руководство программы
+        </h3>
+        <div class="grid-2">
+
+            <!-- Руководитель (фото, требование 7) -->
+            <div class="person-card">
+                <img src="{% static 'task9_images/Куманева Ирина Петровна.jpg' %}"
+                     alt="{{ head.name }}">
+                <div class="person-info">
+                    <div class="person-name">{{ head.name }}</div>
+                    <div class="person-role">{{ head.role }}</div>
+                    <div class="person-contact">
+                        📧 <a href="mailto:{{ head.email }}">{{ head.email }}</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Менеджер (фото, требование 7) -->
+            <div class="person-card">
+                <img src="{% static 'task9_images/Руднева Дарья Сергеевна.jpg' %}"
+                     alt="{{ manager.name }}">
+                <div class="person-info">
+                    <div class="person-name">{{ manager.name }}</div>
+                    <div class="person-role">{{ manager.role }}</div>
+                    <div class="person-contact">
+                        📧 <a href="mailto:{{ manager.email }}">{{ manager.email }}</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Характеристики программы (списки) -->
+        <div class="card" style="margin-top:24px;">
+            <h3 class="card-title">Особенности программы</h3>
+            <div class="grid-2">
+                <div>
+                    <p style="font-weight:600;margin-bottom:10px;">Что изучают студенты:</p>
+                    <!-- Нумерованный список (требование 6) -->
+                    <ol class="styled-list">
+                        <li>Теория и история медиа</li>
+                        <li>Журналистика и контент-менеджмент</li>
+                        <li>Цифровые медиатехнологии</li>
+                        <li>PR и корпоративные коммуникации</li>
+                        <li>Медиааналитика и Big Data</li>
+                        <li>Управление медиапроектами</li>
+                    </ol>
+                </div>
+                <div>
+                    <p style="font-weight:600;margin-bottom:10px;">Карьерные направления:</p>
+                    <!-- Вложенный список (требование 6) -->
+                    <ul class="styled-list">
+                        <li>
+                            Медиа и журналистика
+                            <ul class="nested-list">
+                                <li>Редактор и журналист</li>
+                                <li>Медиапродюсер</li>
+                                <li>Видеоблогер, подкастер</li>
+                            </ul>
+                        </li>
+                        <li>
+                            Маркетинг и PR
+                            <ul class="nested-list">
+                                <li>PR-специалист</li>
+                                <li>SMM-менеджер</li>
+                                <li>Бренд-менеджер</li>
+                            </ul>
+                        </li>
+                        <li>Медиааналитика и Data Science</li>
+                        <li>Разработка медиапродуктов</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========== Раздел 3: Сокурсники ========== -->
+    <section id="section3" class="section">
+        <h2 class="section-title">Раздел 3 — Мои сокурсники</h2>
+
+        <div class="grid-2">
+            {% for classmate in classmates %}
+            <div class="person-card">
+                <img src="{% static classmate.photo %}"
+                     alt="{{ classmate.name }}"
+                     onerror="this.style.height='80px'">
+                <div class="person-info">
+                    <div class="person-name">{{ classmate.name }}</div>
+                    <div class="person-role">Сокурсник</div>
+                    <div class="person-contact">
+                        <div>📧 <a href="mailto:{{ classmate.email }}">{{ classmate.email }}</a></div>
+                        <div>📞 {{ classmate.phone }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+    <!-- Кнопка К началу -->
+    <div style="text-align:center;padding:16px 0 32px;">
+        <a href="#top" class="btn btn-blue">↑ К началу страницы</a>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,209 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Мир медиа — Шипова Ксения{% endblock %}
+{% block nav_media %}active{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <h1>Мир медиакоммуникаций</h1>
+    <p>Медиа в современном обществе: тенденции, форматы и будущее</p>
+</div>
+
+<div class="container main-content">
+
+    <!-- Внутренняя навигация (требование 5) -->
+    <nav class="inner-nav" aria-label="Навигация по странице">
+        <span class="inner-nav-label">Разделы:</span>
+        <a href="#section1">Раздел 1 — Что такое медиа</a>
+        <a href="#section2">Раздел 2 — Форматы медиа</a>
+        <a href="#section3">Раздел 3 — Будущее медиа</a>
+        <a href="#top">↑ К началу</a>
+    </nav>
+
+    <!-- ========== Раздел 1 ========== -->
+    <section id="section1" class="section">
+        <h2 class="section-title">Раздел 1 — Что такое медиакоммуникации</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="card-title">Определение</h3>
+                <p style="margin-bottom:16px;">
+                    <strong>Медиакоммуникации</strong> — это профессиональная сфера, связанная с созданием,
+                    распространением и анализом информации через различные каналы и платформы.
+                    Специалист в этой области владеет как творческими, так и технологическими инструментами.
+                </p>
+                <div class="highlight-box">
+                    <p>«Медиа — это не только инструмент передачи информации, но и формирователь
+                    общественного сознания и культуры» — Маршалл Маклюэн</p>
+                </div>
+            </div>
+
+            <!-- Изображение с пояснением (требование 7) -->
+            <div class="img-card">
+                <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&h=280&fit=crop"
+                     alt="Социальные сети и цифровые медиа"
+                     onerror="this.src='https://placehold.co/600x280/003F87/ffffff?text=Цифровые+медиа'">
+                <div class="img-caption">Цифровые медиаплатформы</div>
+                <div class="img-comment">
+                    Социальные сети стали ключевым каналом медиакоммуникаций XXI века,
+                    изменив способ потребления и создания контента.
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">Ключевые компоненты медиакоммуникаций</h3>
+            <!-- Нумерованный список (требование 6) -->
+            <ol class="styled-list">
+                <li>Производство контента — создание текстов, видео, аудио, графики</li>
+                <li>Дистрибуция — распространение контента по каналам</li>
+                <li>Монетизация — коммерциализация медиапродуктов</li>
+                <li>Анализ аудитории — изучение поведения и предпочтений пользователей</li>
+                <li>Брендинг и PR — формирование образа организаций и персон</li>
+                <li>Медиапланирование — стратегическое планирование рекламных кампаний</li>
+            </ol>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========== Раздел 2 ========== -->
+    <section id="section2" class="section">
+        <h2 class="section-title">Раздел 2 — Форматы и виды медиа</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="card-title">Традиционные медиа</h3>
+                <!-- Ненумерованный список (требование 6) -->
+                <ul class="styled-list">
+                    <li>Печатная пресса (газеты и журналы)</li>
+                    <li>Радиовещание</li>
+                    <li>Телевидение (эфирное и кабельное)</li>
+                    <li>Наружная реклама (билборды, баннеры)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Новые медиа</h3>
+                <!-- Вложенный список (требование 6) -->
+                <ul class="styled-list">
+                    <li>
+                        Интернет-медиа
+                        <ul class="nested-list">
+                            <li>Новостные порталы и блоги</li>
+                            <li>Стриминговые платформы (YouTube, Twitch)</li>
+                            <li>Подкасты и аудиосервисы</li>
+                        </ul>
+                    </li>
+                    <li>
+                        Социальные сети
+                        <ul class="nested-list">
+                            <li>ВКонтакте, Telegram</li>
+                            <li>Instagram, TikTok</li>
+                            <li>LinkedIn (профессиональные сети)</li>
+                        </ul>
+                    </li>
+                    <li>
+                        Иммерсивные медиа
+                        <ul class="nested-list">
+                            <li>Виртуальная реальность (VR)</li>
+                            <li>Дополненная реальность (AR)</li>
+                            <li>Смешанная реальность (MR)</li>
+                        </ul>
+                    </li>
+                    <li>Мобильные приложения и игры</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Изображение с пояснением (требование 7) -->
+        <div class="grid-2">
+            <div class="img-card">
+                <img src="https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?w=600&h=260&fit=crop"
+                     alt="Телевещание и производство телеконтента"
+                     onerror="this.src='https://placehold.co/600x260/003F87/ffffff?text=Телевещание'">
+                <div class="img-caption">Телевизионное производство</div>
+                <div class="img-comment">
+                    Традиционное телевидение по-прежнему остаётся важнейшим каналом
+                    охвата массовой аудитории, особенно для новостного контента.
+                </div>
+            </div>
+            <div class="img-card">
+                <img src="https://images.unsplash.com/photo-1478737270197-5c9dd0ec45fb?w=600&h=260&fit=crop"
+                     alt="Подкасты и аудиомедиа"
+                     onerror="this.src='https://placehold.co/600x260/C8102E/ffffff?text=Подкасты'">
+                <div class="img-caption">Подкасты — аудиомедиа будущего</div>
+                <div class="img-comment">
+                    Подкасты стремительно набирают популярность как удобный формат
+                    потребления информации «на ходу».
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========== Раздел 3 ========== -->
+    <section id="section3" class="section">
+        <h2 class="section-title">Раздел 3 — Будущее медиа и профессии</h2>
+
+        <div class="card">
+            <h3 class="card-title">Тренды развития медиаотрасли</h3>
+            <div class="grid-2">
+                <div>
+                    <p style="margin-bottom:12px;"><strong>Технологические тренды:</strong></p>
+                    <ol class="styled-list">
+                        <li>Искусственный интеллект в автоматизации контента</li>
+                        <li>Персонализация через алгоритмы больших данных</li>
+                        <li>Иммерсивный контент в VR/AR</li>
+                        <li>Голосовые интерфейсы и умные колонки</li>
+                    </ol>
+                </div>
+                <div>
+                    <p style="margin-bottom:12px;"><strong>Карьерные направления:</strong></p>
+                    <ul class="styled-list">
+                        <li>
+                            Создание контента
+                            <ul class="nested-list">
+                                <li>Видеопроизводство</li>
+                                <li>Подкастинг</li>
+                            </ul>
+                        </li>
+                        <li>
+                            Цифровой маркетинг
+                            <ul class="nested-list">
+                                <li>SEO и SEM</li>
+                                <li>Таргетированная реклама</li>
+                            </ul>
+                        </li>
+                        <li>Data-журналистика и аналитика</li>
+                        <li>Продюсирование медиапроектов</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Изображение с пояснением (требование 7) -->
+        <div class="img-card" style="max-width:700px;">
+            <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&h=300&fit=crop"
+                 alt="Искусственный интеллект и медиатехнологии будущего"
+                 onerror="this.src='https://placehold.co/700x300/003F87/ffffff?text=ИИ+в+медиа'">
+            <div class="img-caption">Искусственный интеллект трансформирует медиаиндустрию</div>
+            <div class="img-comment">
+                Генеративный ИИ открывает новые возможности для автоматизации создания медиаконтента,
+                персонализации пользовательского опыта и анализа больших объёмов информации.
+                Специалисты по медиакоммуникациям должны уметь работать с ИИ-инструментами.
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Кнопка К началу -->
+    <div style="text-align:center;padding:16px 0 32px;">
+        <a href="#top" class="btn btn-blue">↑ К началу страницы</a>
+    </div>
+
+</div>
+{% endblock %}
